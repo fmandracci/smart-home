@@ -16,11 +16,67 @@
 # ensure the GNU Lesser General Public License version 3 requirements
 # will be met: https://www.gnu.org/licenses/lgpl-3.0.html.
 #
+QT += core gui widgets
+QT += network sql
+
+TEMPLATE = app
+
+# The following define makes your compiler emit warnings if you use
+# any Qt feature that has been marked deprecated (the exact warnings
+# depend on your compiler). Please consult the documentation of the
+# deprecated API in order to know how to port your code away from it.
+DEFINES += QT_DEPRECATED_WARNINGS
+
+# You can also make your code fail to compile if it uses deprecated APIs.
+# In order to do so, uncomment the following line.
+# You can also select to disable deprecated APIs only up to a certain version of Qt.
+#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 include(./template.pri)
+include(./languages.pri)
+
+SOURCES += \
+    automation.cpp \
+    hmipagecreator.cpp \
+    hmivariables.cpp \
+    headerleds.cpp \
+    headerpanel.cpp \
+    modulor.cpp \
+    page010.cpp \
+    page011.cpp \
+    page012.cpp \
+    page020.cpp \
+    page021.cpp \
+    page022.cpp \
+    page041.cpp \
+    page042.cpp \
+    page043.cpp \
+    page043e.cpp \
+    page044.cpp \
+    page045a.cpp \
+    page045b.cpp \
+    page045e.cpp \
+    page046.cpp \
+    page047.cpp \
+    page048.cpp \
+    page049c.cpp \
+    page049d.cpp \
+    page100.cpp \
+    page101a.cpp \
+    page101b.cpp \
+    page101c.cpp \
+    page200.cpp \
+    page300.cpp \
+    page400.cpp \
+    page401.cpp \
+    page402.cpp \
+    page4e0.cpp \
+    page500.cpp
 
 HEADERS += \
     automation.h \
+    hmipagecreator.h \
+    hmivariables.h \
     headerleds.h \
     headerpanel.h \
     modulor.h \
@@ -89,62 +145,40 @@ FORMS += \
     page4e0.ui \
     page500.ui
 
-SOURCES += \
-    automation.cpp \
-    headerleds.cpp \
-    headerpanel.cpp \
-    modulor.cpp \
-    page010.cpp \
-    page011.cpp \
-    page012.cpp \
-    page020.cpp \
-    page021.cpp \
-    page022.cpp \
-    page041.cpp \
-    page042.cpp \
-    page043.cpp \
-    page043e.cpp \
-    page044.cpp \
-    page045a.cpp \
-    page045b.cpp \
-    page045e.cpp \
-    page046.cpp \
-    page047.cpp \
-    page048.cpp \
-    page049c.cpp \
-    page049d.cpp \
-    page100.cpp \
-    page101a.cpp \
-    page101b.cpp \
-    page101c.cpp \
-    page200.cpp \
-    page300.cpp \
-    page400.cpp \
-    page401.cpp \
-    page402.cpp \
-    page4e0.cpp \
-    page500.cpp
 
 RESOURCES += \
+    systemicons.qrc \
     resources.qrc
 
 OTHER_FILES += \
-    hmi.ini \
-    hmi.qss \
-    TPX4100.qss \
-    TPX4120.qss \
+    config/Crosstable.csv \
+    config/hmi.ini \
+    config/hmi.qss \
+    config/system.ini \
+    config/TP4043.qss \
+    config/TP4070.qss \
+    config/TPLC400.qss \
+    config/TPX4100.qss \
+    config/TPX4120.qss \
+    config/TPX4150.qss \
+    config/TPX4190.qss
+
+OTHER_FILES += \
     home_C.ini \
     home_L.ini \
     home_P.ini \
     home_X.ini \
     local_deploy.sh
 
+TARGET = hmi
+target.path = /local/root
+
 other.files = $$replace(OTHER_FILES, local_deploy.sh, )
 other.path = /local/root
 
 INSTALLS += other
 
-DEFINES += MECT_SUITE_6_1
+DEFINES += MECT_SUITE_6_2
 
 DISTFILES += \
     hmi.ini

@@ -17,8 +17,8 @@
   <variable>ProjectExplorer.Project.Target.0</variable>
   <valuemap type="QVariantMap">
    <value type="QString" key="DeviceType">GenericLinuxOsType</value>
-   <value type="QString" key="ProjectExplorer.ProjectConfiguration.DefaultDisplayName">MectSuite ARM64 (@@MECT_SUITE_VERSION@@)</value>
-   <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">MectSuite ARM64 (@@MECT_SUITE_VERSION@@)</value>
+   <value type="QString" key="ProjectExplorer.ProjectConfiguration.DefaultDisplayName">MectSuite arm64 (6.2.0)</value>
+   <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">MectSuite arm64 (6.2.0)</value>
    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">mectsuite_arm64.kit</value>
    <value type="qlonglong" key="ProjectExplorer.Target.ActiveBuildConfiguration">0</value>
    <value type="qlonglong" key="ProjectExplorer.Target.ActiveDeployConfiguration">0</value>

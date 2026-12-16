@@ -8,9 +8,7 @@
 #
 
 # Add here the source file for translations
-TRANSLATIONS += \
-languages_it.ts \
-languages_en.ts
+TRANSLATIONS += languages_it.ts languages_en.ts
 
 
 

@@ -1,0 +1,625 @@
+/*--------------------------------------*/
+/* Stylesheet for TPX4100 10inch family */
+/*--------------------------------------*/
+/* System Pages Background */
+QDialog#qrcode, 
+HmiPage#alarms, 
+HmiPage#alarms_history, 
+HmiPage#data_manager, 
+HmiPage#display_settings, 
+HmiPage#info,  
+HmiPage#login_pwd, 
+HmiPage#menu, 
+HmiPage#net_conf, 
+HmiPage#options, 
+HmiPage#recipe, 
+HmiPage#recipe_select, 
+HmiPage#set_password, 
+HmiPage#store, 
+HmiPage#store_filter, 
+HmiPage#alarms_filter, 
+HmiPage#system_ini, 
+HmiPage#time_set, 
+HmiPage#trend, 
+HmiPage#trend_other, 
+HmiPage#trend_range {
+        font: 23px "DejaVu Sans";
+}
+/* System Pages QLabel Font, Background and Color */
+QDialog#qrcode        QLabel, 
+HmiPage#alarms           QLabel, 
+HmiPage#alarms_history   QLabel, 
+HmiPage#data_manager     QLabel, 
+HmiPage#display_settings QLabel, 
+HmiPage#info             QLabel, 
+HmiPage#login_pwd        QLabel, 
+HmiPage#menu             QLabel, 
+HmiPage#options          QLabel, 
+HmiPage#recipe           QLabel, 
+HmiPage#recipe_select    QLabel, 
+HmiPage#set_password     QLabel, 
+HmiPage#store            QLabel, 
+HmiPage#store_filter     QLabel, 
+HmiPage#alarms_filter    QLabel, 
+HmiPage#time_set         QLabel, 
+HmiPage#trend            QLabel, 
+HmiPage#trend_range      QLabel  {
+        font: 22px "DejaVu Sans";
+}
+HmiPage#trend_range QLabel#labelPen  {
+        font: 31px "DejaVu Sans" bold;
+}
+/* System Pages header icon */
+HmiPage#alarms           QLabel#labelIcon,
+HmiPage#alarms_history   QLabel#labelIcon,
+HmiPage#data_manager     QLabel#labelIcon,
+HmiPage#display_settings QLabel#labelIcon,
+HmiPage#info             QLabel#labelIcon,
+HmiPage#menu             QLabel#labelIcon,
+HmiPage#options          QLabel#labelIcon,
+HmiPage#recipe           QLabel#labelIcon,
+HmiPage#recipe_select    QLabel#labelIcon,
+HmiPage#store            QLabel#labelIcon,
+HmiPage#time_set         QLabel#labelIcon  {
+        min-width:  40px;
+        max-width:  40px;
+        min-height: 40px;
+        max-height: 40px;
+}
+/* System Pages QPushButton Background and Color */
+QDialog#qrcode        QPushButton, 
+HmiPage#alarms           QPushButton, 
+HmiPage#alarms_history   QPushButton, 
+HmiPage#data_manager     QPushButton, 
+HmiPage#display_settings QPushButton, 
+HmiPage#info             QPushButton, 
+HmiPage#login_pwd        QPushButton, 
+HmiPage#menu             QPushButton, 
+HmiPage#net_conf         QPushButton, 
+HmiPage#options          QPushButton, 
+HmiPage#recipe           QPushButton, 
+HmiPage#recipe_select    QPushButton, 
+HmiPage#set_password     QPushButton, 
+HmiPage#store            QPushButton, 
+HmiPage#store_filter     QPushButton, 
+HmiPage#alarms_filter    QPushButton, 
+HmiPage#system_ini       QPushButton, 
+HmiPage#time_set         QPushButton, 
+HmiPage#trend            QPushButton, 
+HmiPage#trend_other      QPushButton, 
+HmiPage#trend_range      QPushButton  {
+        font: 23px "DejaVu Sans";
+}
+/* Display Settings*/ 
+HmiPage#display_settings QPushButton#pushButtonPlus, 
+HmiPage#display_settings QPushButton#pushButtonMinus  {
+        min-height:  78px;
+        min-width:   78px;
+        max-height:  78px;
+        max-width:   78px;
+        height:      78px;
+        width:       78px;
+        margin:      13px;
+        border: 0px solid transparent;
+        border-color:     transparent;
+        background-color: transparent;
+}
+/* Menu Pages */
+HmiPage#data_manager     QPushButton, 
+HmiPage#menu             QPushButton, 
+HmiPage#options          QPushButton  {
+        min-height:  90px;
+        font: 42px "DejaVu Sans";
+}
+/* Navigation Buttons or Actions for all forms */
+HmiPage#alarms           QPushButton#pushButtonACK, 
+HmiPage#alarms           QPushButton#pushButtonACKall, 
+HmiPage#alarms           QPushButton#pushButtonBack, 
+HmiPage#alarms           QPushButton#pushButtonFirst, 
+HmiPage#alarms           QPushButton#pushButtonHistory, 
+HmiPage#alarms           QPushButton#pushButtonHome, 
+HmiPage#alarms           QPushButton#pushButtonHornACK, 
+HmiPage#alarms           QPushButton#pushButtonLast, 
+HmiPage#alarms           QPushButton#pushButtonPageDown, 
+HmiPage#alarms           QPushButton#pushButtonPageUp, 
+HmiPage#alarms_history   QPushButton#pushButtonBack, 
+HmiPage#alarms_history   QPushButton#pushButtonFilter, 
+HmiPage#alarms_history   QPushButton#pushButtonFirst, 
+HmiPage#alarms_history   QPushButton#pushButtonLast, 
+HmiPage#alarms_history   QPushButton#pushButtonHome, 
+HmiPage#alarms_history   QPushButton#pushButtonPageDown, 
+HmiPage#alarms_history   QPushButton#pushButtonPageUp, 
+HmiPage#alarms_history   QPushButton#pushButtonRemove, 
+HmiPage#alarms_history   QPushButton#pushButtonSave, 
+HmiPage#data_manager     QPushButton#pushButtonBack, 
+HmiPage#data_manager     QPushButton#pushButtonHome, 
+HmiPage#display_settings QPushButton#pushButtonBack, 
+HmiPage#display_settings QPushButton#pushButtonConfirm, 
+HmiPage#display_settings QPushButton#pushButtonHome, 
+HmiPage#info             QPushButton#pushButtonBack, 
+HmiPage#info             QPushButton#pushButtonHome, 
+HmiPage#info             QPushButton#pushButtonQrc, 
+HmiPage#info             QPushButton#pushButtonRefresh, 
+HmiPage#login_pwd        QPushButton#pushButtonBack, 
+HmiPage#login_pwd        QPushButton#pushButtonHome, 
+HmiPage#menu             QPushButton#pushButtonBack, 
+HmiPage#menu             QPushButton#pushButtonHome, 
+HmiPage#net_conf         QPushButton#pushButtonBack, 
+HmiPage#net_conf         QPushButton#pushButtonHome, 
+HmiPage#net_conf         QPushButton#pushButtonSaveAll, 
+HmiPage#net_conf         QPushButton#pushButton_vpn_getcert, 
+HmiPage#net_conf         QPushButton#pushButton_wan0_enable, 
+HmiPage#net_conf         QPushButton#pushButton_wlan0_enable, 
+HmiPage#net_conf         QPushButton#pushButton_wlan0_scan, 
+HmiPage#options          QPushButton#pushButtonBack, 
+HmiPage#options          QPushButton#pushButtonHome, 
+HmiPage#recipe           QPushButton#pushButtonBack, 
+HmiPage#recipe           QPushButton#pushButtonDown, 
+HmiPage#recipe           QPushButton#pushButtonHome, 
+HmiPage#recipe           QPushButton#pushButtonLeft, 
+HmiPage#recipe           QPushButton#pushButtonReadFromPlc, 
+HmiPage#recipe           QPushButton#pushButtonRight, 
+HmiPage#recipe           QPushButton#pushButtonSave, 
+HmiPage#recipe           QPushButton#pushButtonUp, 
+HmiPage#recipe           QPushButton#pushButtonWriteToPlc, 
+HmiPage#recipe_select    QPushButton#pushButtonBack, 
+HmiPage#recipe_select    QPushButton#pushButtonDelete, 
+HmiPage#recipe_select    QPushButton#pushButtonEdit, 
+HmiPage#recipe_select    QPushButton#pushButtonHome, 
+HmiPage#recipe_select    QPushButton#pushButtonLoadUSB, 
+HmiPage#recipe_select    QPushButton#pushButtonSaveUSB, 
+HmiPage#set_password     QPushButton#pushButtonBack, 
+HmiPage#set_password     QPushButton#pushButtonHome, 
+HmiPage#store            QPushButton#pushButtonBack, 
+HmiPage#store            QPushButton#pushButtonDown, 
+HmiPage#store            QPushButton#pushButtonDownload, 
+HmiPage#store            QPushButton#pushButtonFilter, 
+HmiPage#store            QPushButton#pushButtonFirst, 
+HmiPage#store            QPushButton#pushButtonHome,
+HmiPage#store            QPushButton#pushButtonLast, 
+HmiPage#store            QPushButton#pushButtonLeft, 
+HmiPage#store            QPushButton#pushButtonRight, 
+HmiPage#store            QPushButton#pushButtonSaveUSB, 
+HmiPage#store            QPushButton#pushButtonUp, 
+HmiPage#store            QPushButton#pushButtonUpload, 
+HmiPage#store_filter     QPushButton#pushButtonCancel,
+HmiPage#alarms_filter    QPushButton#pushButtonCancel,
+HmiPage#store_filter     QPushButton#pushButtonOk,
+HmiPage#alarms_filter    QPushButton#pushButtonOk,
+HmiPage#store_filter     QPushButton#pushButtonReset,
+HmiPage#alarms_filter    QPushButton#pushButtonReset,
+HmiPage#system_ini       QPushButton#pushButtonBack,
+HmiPage#system_ini       QPushButton#pushButtonHome, 
+HmiPage#system_ini       QPushButton#pushButtonSave,
+HmiPage#time_set         QPushButton#pushButtonBack, 
+HmiPage#time_set         QPushButton#pushButtonHome, 
+HmiPage#time_set         QPushButton#pushButtonNTPDefaults, 
+HmiPage#time_set         QPushButton#pushButtonNTPSet, 
+HmiPage#time_set         QPushButton#pushButtonNTPStart, 
+HmiPage#time_set         QPushButton#pushButtonNTPSync, 
+HmiPage#time_set         QPushButton#pushButtonSetManual, 
+HmiPage#time_set         QPushButton#pushButtonSetManual_cm4, 
+HmiPage#time_set         QPushButton#pushButtonTZSet, 
+HmiPage#trend_range      QPushButton#pushButtonBack,
+HmiPage#trend_range      QPushButton#pushButtonHome, 
+HmiPage#trend_range      QPushButton#pushButtonOk  {
+        border: 2px solid  rgb(94, 94, 94);
+        border-radius: 10px;
+        min-height:  70px;
+        min-width:   70px;
+        max-height:  70px;
+        max-width:   70px;
+        height:      70px;
+        width:       70px;
+        qproperty-iconSize: 62px;
+}
+/* QCheckBox && QLabel (system_ini) */
+HmiPage#system_ini       QCheckBox, 
+HmiPage#system_ini       QLabel  {
+        font: 20px "DejaVu Sans";
+}
+HmiPage#net_conf         QCheckBox::indicator,
+HmiPage#system_ini       QCheckBox::indicator  {
+        width: 42px;
+        height:42px;
+}
+/* QTabWidget and Tab Bar (info, net_conf, system_ini) */
+HmiPage#info             QTabWidget,
+HmiPage#net_conf         QTabWidget,
+HmiPage#system_ini       QTabWidget  {
+        font: 20px "DejaVu Sans";
+}
+HmiPage#info             QTabWidget::tab-bar, 
+HmiPage#net_conf         QTabWidget::tab-bar,
+HmiPage#system_ini       QTabWidget::tab-bar  {
+        left: 13px;
+}
+HmiPage#info             QTabBar::scroller,
+HmiPage#net_conf         QTabBar::scroller,
+HmiPage#system_ini       QTabBar::scroller  { /* the width of the scroll buttons */
+        width: 50px;
+        height: 50px;
+}
+HmiPage#info             QTabBar::tab,
+HmiPage#net_conf         QTabBar::tab,
+HmiPage#system_ini       QTabBar::tab  {
+        font: 20px "DejaVu Sans";
+        padding: 8px;
+        min-width:  150px;
+        min-height:  46px;
+}
+HmiPage#info             QTabWidget::pane, 
+HmiPage#net_conf         QTabWidget::pane, 
+HmiPage#system_ini       QTabWidget::pane  {
+        border-top: 1px solid rgb(87, 130, 193);
+        border: 1px solid rgb(87, 130, 193);
+        background-color: DimGray;
+        color: rgb(255, 237, 0);
+}
+HmiPage#info             QTabBar::tab:selected, 
+HmiPage#net_conf         QTabBar::tab:selected, 
+HmiPage#system_ini       QTabBar::tab:selected  {
+        qproperty-focusPolicy: NoFocus;
+        background: DimGray;
+        color: Yellow;
+        margin-left: -1px;
+        margin-right: -1px;
+}
+/* Info Page QPlainTextEdit */
+HmiPage#info             QPlainTextEdit  {
+        font: 20px "DejaVu Sans Mono";
+}
+/* system_ini objects */
+HmiPage#system_ini       QTabWidget QPushButton, 
+HmiPage#system_ini       QTabWidget QLabel, 
+HmiPage#system_ini       QTabWidget QLineEdit, 
+HmiPage#system_ini       QTabWidget QComboBox, 
+HmiPage#system_ini       QTabWidget QCheckBox  {
+        font: 20px "DejaVu Sans";
+        min-height: 36;
+}  
+/* net_conf Objects */
+HmiPage#net_conf         QLabel, 
+HmiPage#net_conf         QComboBox, 
+HmiPage#net_conf         QCheckBox, 
+HmiPage#net_conf         QPushButton  {
+        font: 21px "DejaVu Sans";
+        min-height:  38px;
+        max-height:  72px;
+}
+HmiPage#net_conf         QPushButton#pushButton_wifi_pwd  {
+        min-height:  35px;
+        max-height:  60px;
+}
+HmiPage#net_conf         QPushButton#pushButton_wifi_scan,
+HmiPage#net_conf         QPushButton#pushButton_wifi_disable,
+HmiPage#net_conf         QPushButton#pushButton_wifi_connect,
+HmiPage#net_conf         QPushButton#pushButton_wifi_disconnect,
+HmiPage#net_conf         QPushButton#pushButton_wifi_remove  {
+        min-height:  60px;
+        min-width:   60px;
+        max-height:  60px;
+        max-width:   60px;
+        height:      60px;
+        width:       60px;
+        border-radius: 6px;
+        border: 2px solid  rgb(94, 94, 94);
+        qproperty-iconSize: 50px;
+}
+HmiPage#net_conf         QPushButton#pushButton_wifi_disable  {
+        min-height:  34px;
+        min-width:   34px;
+        max-height:  34px;
+        max-width:   34px;
+        height:      34px;
+        width:       34px;
+        border-radius: 4px;
+        border: 2px solid  rgb(94, 94, 94);
+        qproperty-iconSize: 28px;
+}
+/* Scrollbars */
+MectMessageBox#MectMessageBoxOverlay QListWidget#MectMessageBoxList QScrollBar:vertical, 
+HmiPage#alarms           QScrollBar:vertical, 
+HmiPage#alarms_history   QScrollBar:vertical, 
+HmiPage#net_conf         QScrollBar:vertical, 
+HmiPage#recipe_select    QScrollBar:vertical  {
+        width: 42px;
+}
+/* QProgressBar in page0 (startup), recipe, time_set  */
+HmiPage#page0            QProgressBar, 
+HmiPage#recipe           QProgressBar, 
+HmiPage#time_set         QProgressBar  {
+        font: 18px "DejaVu Sans";
+}
+/* QListWidget in recipe_select */
+/* QTableWidget in recipe, store  net_conf alarms alarms_history */
+HmiPage#alarms           QTableWidget, 
+HmiPage#alarms_history   QTableWidget, 
+HmiPage#net_conf         QTableWidget, 
+HmiPage#recipe           QTableWidget, 
+HmiPage#recipe_select    QListWidget, 
+HmiPage#store            QTableWidget  {
+        outline: 0; 
+        font: 20px "DejaVu Sans";
+}
+HmiPage#net_conf         QTableWidget::item, 
+HmiPage#recipe           QTableWidget::item, 
+HmiPage#recipe_select    QListWidget::item, 
+HmiPage#store            QTableWidget::item  {
+        min-height:     36px;
+        min-width:     160px;
+        padding-top:     6px;
+        padding-bottom:  6px;
+        padding-left:    9px;
+        padding-right:   9px;
+        font: 24px "DejaVu Sans";
+}
+/* Row height of the tables (columns are sized by the page code) */
+HmiPage#alarms           QTableWidget QHeaderView,
+HmiPage#alarms_history   QTableWidget QHeaderView,
+HmiPage#net_conf         QTableWidget QHeaderView,
+HmiPage#recipe           QTableWidget QHeaderView,
+HmiPage#store            QTableWidget QHeaderView  {
+        qproperty-defaultSectionSize: 30;
+}
+/* recipe: names column width is computed with the header font */
+HmiPage#recipe           QTableWidget QHeaderView  {
+        font: 18px "DejaVu Sans";
+}
+HmiPage#alarms           QHeaderView::section, 
+HmiPage#alarms_history   QHeaderView::section, 
+HmiPage#net_conf         QHeaderView::section, 
+HmiPage#recipe           QHeaderView::section,
+HmiPage#store            QHeaderView::section  {
+        min-height:   32px;
+        font: 18px "DejaVu Sans";
+}
+/* Trend Page */
+/* trend QLabel, Qwt */
+HmiPage#trend            QPushButton#pushButtonHome, 
+HmiPage#trend            QPushButton#pushButtonTime, 
+HmiPage#trend            QPushButton#pushButtonPan, 
+HmiPage#trend            QPushButton#pushButtonZoom, 
+HmiPage#trend            QPushButton#pushButtonTools, 
+HmiPage#trend            QPushButton#pushButtonBack,
+HmiPage#trend            QPushButton#pushButtonOnline, 
+HmiPage#trend_other      QPushButton#pushButtonRight, 
+HmiPage#trend_other      QPushButton#pushButtonLeft, 
+HmiPage#trend_other      QPushButton#pushButtonUp, 
+HmiPage#trend_other      QPushButton#pushButtonDown, 
+HmiPage#trend_other      QPushButton#pushButtonOnline, 
+HmiPage#trend_other      QPushButton#pushButtonScreenshot  {
+        min-height:  65px;
+        min-width:   65px;
+        max-height:  65px;
+        max-width:   65px;
+        height:      65px;
+        width:       65px;  
+        qproperty-iconSize: 50px;
+}
+HmiPage#trend            QwtScaleWidget  {
+        color: rgb(255, 237, 0);
+        font: 15px DejaVu Sans;
+}
+/* Spinbox for time_set trend_range store_filter  */
+HmiPage#store_filter     QAbstractSpinBox, 
+HmiPage#alarms_filter    QAbstractSpinBox, 
+HmiPage#time_set         QAbstractSpinBox, 
+HmiPage#trend_range      QAbstractSpinBox  {
+        font: 19px "DejaVu Sans";
+        background-color: white;
+        border: 1px solid  rgb(100,100,100);
+        min-height:  78px;
+        max-height:  78px;
+        min-width:  180px;
+        padding-left:  30px;
+        padding-right: 3px;
+}
+HmiPage#store_filter     QAbstractSpinBox::up-button, 
+HmiPage#alarms_filter    QAbstractSpinBox::up-button, 
+HmiPage#time_set         QAbstractSpinBox::up-button, 
+HmiPage#trend_range      QAbstractSpinBox::up-button  {
+        subcontrol-position: right center;
+        subcontrol-origin:margin;
+        background-color: DarkGray;
+        border: 1px  solid rgb(100,100,100);
+        spacing: 1px;
+        height: 72px;
+        width: 72px;
+}
+HmiPage#store_filter     QAbstractSpinBox::up-arrow, 
+HmiPage#alarms_filter    QAbstractSpinBox::up-arrow, 
+HmiPage#time_set         QAbstractSpinBox::up-arrow, 
+HmiPage#trend_range      QAbstractSpinBox::up-arrow  {
+        image: url(:/libicons/img/Sq-plus.png);
+        width: 58px;
+        height: 58px;
+}
+HmiPage#store_filter     QAbstractSpinBox::down-button, 
+HmiPage#alarms_filter    QAbstractSpinBox::down-button, 
+HmiPage#time_set         QAbstractSpinBox::down-button, 
+HmiPage#trend_range      QAbstractSpinBox::down-button  {
+        subcontrol-position: left center;
+        subcontrol-origin:margin;
+        background-color: DarkGray;
+        border: 1px solid  rgb(100,100,100);
+        spacing: 1px;
+        height: 72px;
+        width: 72px;
+}
+HmiPage#store_filter     QAbstractSpinBox::down-arrow, 
+HmiPage#alarms_filter    QAbstractSpinBox::down-arrow, 
+HmiPage#time_set         QAbstractSpinBox::down-arrow, 
+HmiPage#trend_range      QAbstractSpinBox::down-arrow {
+        image: url(:/libicons/img/Sq-minus.png);
+        width: 58px;
+        height: 58px;
+}
+HmiPage#store_filter     QDateEdit, 
+HmiPage#alarms_filter    QDateEdit, 
+HmiPage#time_set         QDateEdit, 
+HmiPage#trend_range      QDateEdit  {
+        background-color: white;
+        border: 1px solid  rgb(100,100,100);
+        spacing: 1px;
+        font: 26px "DejaVu Sans";
+}
+HmiPage#store_filter     QDateEdit::down-arrow, 
+HmiPage#alarms_filter    QDateEdit::down-arrow, 
+HmiPage#time_set         QDateEdit::down-arrow, 
+HmiPage#trend_range      QDateEdit::down-arrow  {
+    image: url();
+}
+HmiPage#store_filter     QDateEdit::drop-down, 
+HmiPage#alarms_filter    QDateEdit::drop-down, 
+HmiPage#time_set         QDateEdit::drop-down, 
+HmiPage#trend_range      QDateEdit::drop-down  {
+        image: url(:/libicons/img/Chevron-down-double);
+        width:70px;
+        height:70px;
+        subcontrol-position: right center;
+        subcontrol-origin:margin;
+        background-color: DarkGray;
+        border: 1px solid  rgb(100,100,100);
+}
+HmiPage#store_filter     QCalendarWidget QToolButton#qt_calendar_prevmonth, 
+HmiPage#alarms_filter    QCalendarWidget QToolButton#qt_calendar_prevmonth, 
+HmiPage#time_set         QCalendarWidget QToolButton#qt_calendar_prevmonth, 
+HmiPage#trend_range      QCalendarWidget QToolButton#qt_calendar_prevmonth  {
+        width: 40px;
+        height: 40px;
+        qproperty-iconSize: 38px;
+        qproperty-icon: url(:/libicons/img/Sq-left.png);
+}
+HmiPage#store_filter     QCalendarWidget QToolButton#qt_calendar_nextmonth,
+HmiPage#alarms_filter    QCalendarWidget QToolButton#qt_calendar_nextmonth,
+HmiPage#time_set         QCalendarWidget QToolButton#qt_calendar_nextmonth,
+HmiPage#trend_range      QCalendarWidget QToolButton#qt_calendar_nextmonth  {
+        width: 40px;
+        height: 40px;
+        qproperty-iconSize: 38px;
+        qproperty-icon: url(:/libicons/img/Sq-right.png);
+}
+/* Combobox for alarms, alarms_history net_conf time_set system_ini */
+HmiPage#alarms           QComboBox, 
+HmiPage#alarms_history   QComboBox, 
+HmiPage#net_conf         QComboBox, 
+HmiPage#system_ini       QComboBox, 
+HmiPage#time_set         QComboBox  {
+        padding: 1px 0px 1px 3px;
+        font: 24px "DejaVu Sans";
+}
+HmiPage#alarms           QComboBox QAbstractItemView, 
+HmiPage#alarms_history   QComboBox QAbstractItemView, 
+HmiPage#net_conf         QComboBox QAbstractItemView, 
+HmiPage#system_ini       QComboBox QAbstractItemView, 
+HmiPage#time_set         QComboBox QAbstractItemView  {
+        background-color: LightGray;
+        color: MediumBlue;
+}
+HmiPage#alarms           QComboBox::drop-down, 
+HmiPage#alarms_history   QComboBox::drop-down, 
+HmiPage#net_conf         QComboBox::drop-down, 
+HmiPage#system_ini       QComboBox::drop-down, 
+HmiPage#time_set         QComboBox::drop-down  {
+        subcontrol-position: right center;
+        subcontrol-origin:margin;
+        background-color: DarkGray;
+        border: 1px solid  rgb(100,100,100);
+        width: 85px;
+}
+HmiPage#alarms           QComboBox::down-arrow, 
+HmiPage#alarms_history   QComboBox::down-arrow, 
+HmiPage#net_conf         QComboBox::down-arrow, 
+HmiPage#system_ini       QComboBox::down-arrow, 
+HmiPage#time_set         QComboBox::down-arrow  {
+        image: url(:/libicons/img/Chevron-down-double);
+        width: 58px;
+        height: 58px;
+}
+/* alphanumpad and numpad common  settings */
+QDialog#alphanumpad, 
+QDialog#numpad  {
+        font: 48px DejaVu Sans Mono;
+}
+QDialog#alphanumpad   QPushButton,
+QDialog#numpad        QPushButton   {
+        qproperty-iconSize: 60px;
+        font: 44px DejaVu Sans Mono;
+}
+QDialog#numpad        QLabel#labelMax,
+QDialog#numpad        QLabel#labelMin,
+QDialog#alphanumpad   QLabel#labelPrompt,
+QDialog#numpad        QLabel#labelPrompt   {
+        font: 36px DejaVu Sans Mono;
+}
+QDialog#alphanumpad   QLineEdit#lineEditVal   {
+        font: 32px  DejaVu Sans Mono;
+}
+/* Only for numpad */
+QDialog#numpad        QLineEdit#lineEditVal   {
+        font: 67px DejaVu Sans Mono;
+}
+QDialog#numpad        QLineEdit#lineEditMax,
+QDialog#numpad        QLineEdit#lineEditMin   {
+        max-height: 72px;
+        height: 72px;
+        font: 52px DejaVu Sans Mono;
+}
+/* Only for alphanumpad */
+QDialog#alphanumpad   QLineEdit   {
+        font: 57px DejaVu Sans Mono;
+}
+/* QMessageBox for System and User QMessageBox */
+QMessageBox {
+        min-width: 520px;
+        min-height: 240px;
+        font: 18px "DejaVu Sans";
+}
+QMessageBox QLabel#qt_msgbox_label {
+        min-width: 500px;      /* + icona e margini ≈ 600 px totali */
+        font: 24px "DejaVu Sans";
+}
+QMessageBox QLabel#qt_msgbox_informativelabel {
+        min-width: 500px;
+        font: 24px "DejaVu Sans";
+}
+QMessageBox           QPushButton {
+        icon-size: 40px  40px;
+        min-width: 140px;
+        min-height: 65px;
+        border-radius: 8px;
+        font: 18px "DejaVu Sans";
+}
+/* MectMessageBox */
+MectMessageBox#MectMessageBoxOverlay QWidget#MectMessageBoxPanel {
+        min-width: 640px;
+        max-width: 640px;
+}
+MectMessageBox#MectMessageBoxOverlay QLabel#MectMessageBoxIcon {
+        min-width: 64px;
+        max-width: 64px;
+        min-height: 64px;
+        max-height: 64px;
+}
+MectMessageBox#MectMessageBoxOverlay QLabel#MectMessageBoxTitle {
+        font: bold 26px "DejaVu Sans";
+}
+MectMessageBox#MectMessageBoxOverlay QLabel#MectMessageBoxText {
+        font: 24px "DejaVu Sans";
+}
+MectMessageBox#MectMessageBoxOverlay QDialogButtonBox#MectMessageBoxButtons QPushButton {
+        icon-size: 40px 40px;
+        min-width: 140px;
+        min-height: 65px;
+        font: 18px "DejaVu Sans";
+}
+MectMessageBox#MectMessageBoxOverlay QListWidget#MectMessageBoxList {
+        font: 24px "DejaVu Sans";
+}
+/* border: 0px makes padding-left apply to all the items, not only to the selected one */
+MectMessageBox#MectMessageBoxOverlay QListWidget#MectMessageBoxList::item {
+        border: 0px;
+        min-height: 65px;
+        padding-left: 12px;
+}

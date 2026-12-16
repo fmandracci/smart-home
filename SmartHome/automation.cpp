@@ -1,6 +1,6 @@
 /****************************************************************************
 **
-** Copyright (C) 2021 Francesco Mandracci
+** Copyright (C) 2021-2026 Francesco Mandracci
 ** Contact: https://github.com/fmandracci/smart-home
 **
 ** This file is part of the Smart Home Framework.
@@ -20,32 +20,19 @@
 **
 ****************************************************************************/
 
-#include "crosstable.h"
+#include <MectSuite/hmiapplication.h>
+#include <MectSuite/hmipage.h>
 #include "automation.h"
+#include "hmipagecreator.h"
+#include "hmivariables.h"
+
+// ---------------------------------------------------------------------------
+// custom headers, defines, variables
 
 #include <QDebug>
 #include <QSettings>
 
-#if defined(MECT_SUITE_6_1)
-
-#elif defined(MECT_SUITE_3_5)
-
-#elif defined(MECT_SUITE_3_4)
-int mectScreenWidth;
-int mectScreenHeight;
-float mectFontCorrector;
-
-#else
-#error
-#endif
-
-#if defined(KIT_RPI4)
-#define IP_ADDR_ADD_DEV_ETH0 "sudo ip addr add %1.%2.%3.%4/24 dev eth0"
-
-#else
 #define IP_ADDR_ADD_DEV_ETH0 "ip addr add %1.%2.%3.%4/24 dev eth0"
-
-#endif
 
 Modulor * modulor;
 
@@ -58,21 +45,75 @@ const char *status_names[HEATING_COUNT + 1] = {
     "???"
 };
 
-const QString heating_name(int heating_status)
-{
-    if (heating_status >= 0 and heating_status < HEATING_COUNT) {
-        return QString::fromUtf8(status_names[heating_status]);
-    } else {
-        return QString::fromUtf8(status_names[HEATING_COUNT]);
-    }
-}
-
 int currentThermostat = -1;
 int currentWattmeter = -1;
 
-void setup(void)
+// ---------------------------------------------------------------------------
+// custom early setup code
+
+void beforeHmiApplicationCreation()
 {
-    qDebug() << HMIversion;
+    // custom early setup code
+
+    // use effective values (if necessary)
+
+    modulor = new Modulor(mectScreenWidth, mectScreenHeight, mectFontCorrector);
+
+    // ------------ system.ini changes _before_ starting the plc runtime ------------
+
+    // 1) on TPAC models TPAC1007_04_A{A,C,}: setting internal rtu baudrate
+    //    NB: directly reading the model file, because the plc isn't started yet
+
+    // FIXME: delenda
+    // if (system("grep -qe TPAC1007_04_A[ACD] /rootfs_version") == 0) { // NB: no TPAC1007_04_A[BE]
+    //     QSettings system_ini("/local/etc/sysconfig/system.ini", QSettings::IniFormat);
+
+    //     if (system_ini.value("SERIAL_PORT_3/baudrate").toInt() != 225000) {
+    //         system_ini.setValue("SERIAL_PORT_3/baudrate", "225000");
+    //         system_ini.sync();
+    //     }
+    // }
+
+    // 2) on control types 6 and 16: adjusting serial port 0 parameters
+    //    NB: directly reading the retentives file, because the plc isn't started yet
+
+    QFile file("/local/retentive");
+    if (file.open(QIODevice::ReadOnly) and file.seek((ID_PLC_control_type - 1) * 4)) {
+        QByteArray bytes = file.read(4);
+
+        if (bytes.size() >= 4) {
+
+            if (bytes[0] == (char)ControlType_6) {
+                QSettings system_ini("/local/root/config/system.ini", QSettings::IniFormat);
+
+                if (system_ini.value("SERIAL_PORT_0/silence_ms").toInt() != 20) {
+                    system_ini.setValue("SERIAL_PORT_0/silence_ms", "20");
+                    system_ini.sync();
+                }
+            }
+            else if (bytes[0] == (char)ControlType_16) {
+                QSettings system_ini("/local/root/config/system.ini", QSettings::IniFormat);
+
+                if (system_ini.value("SERIAL_PORT_0/baudrate").toInt() != 9600) {
+                    system_ini.setValue("SERIAL_PORT_0/baudrate", "9600");
+                    system_ini.sync();
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// custom setup code
+
+static HmiApplication *theHmi;
+
+void setup()
+{
+    // get the HmiApplication instance
+    theHmi = HmiApplication::instance();
+
+    // theHmi->logStart();
 
     // --------- engine ---------------------------------------------
     while (PLC_EngineStatus < 2) {
@@ -180,14 +221,33 @@ void setup(void)
     }
 
     // --------- MectSuite + sMily logs ---------------------------------------------
-    logStart();
+    theHmi->logStart();
 }
 
-void loop(void)
+// ---------------------------------------------------------------------------
+
+void loop()
 {
-    // --------- system ---------------------------------------------
-//    switch (PLC_EngineStatus) {
-//    }
+    // custom loop code
+}
+
+// ---------------------------------------------------------------------------
+// custom late exit code
+
+void afterHmiApplicationStop()
+{
+}
+
+// ---------------------------------------------------------------------------
+// custom methods
+
+const QString heating_name(int heating_status)
+{
+    if (heating_status >= 0 and heating_status < HEATING_COUNT) {
+        return QString::fromUtf8(status_names[heating_status]);
+    } else {
+        return QString::fromUtf8(status_names[HEATING_COUNT]);
+    }
 }
 
 void resetPLC_timeOffset()
@@ -198,3 +258,24 @@ void resetPLC_timeOffset()
         doWrite_PLC_timeOffset(- PLC_time);
     }
 }
+
+// ---------------------------------------------------------------------------
+// HmiApplication callbacks - DO NOT EDIT
+
+void hmiAutomationInit(HmiAutomation &theHmiAutomation)
+{
+    // automation.cpp
+    theHmiAutomation.beforeHmiApplicationCreation = beforeHmiApplicationCreation;
+    theHmiAutomation.afterHmiApplicationStop = afterHmiApplicationStop;
+    theHmiAutomation.setup = setup;
+    theHmiAutomation.loop = loop;
+
+    // hmipagecreator.cpp
+    theHmiAutomation.hmiPageCreator = hmiPageCreator;
+
+    // hmivariables.cpp
+    theHmiAutomation.hmiVariablesInit = hmiVariablesInit;
+    theHmiAutomation.hmiVariablesUpdate = hmiVariablesUpdate;
+}
+
+// ---------------------------------------------------------------------------

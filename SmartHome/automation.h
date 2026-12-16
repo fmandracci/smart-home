@@ -24,14 +24,16 @@
 #ifndef AUTOMATION_H
 #define AUTOMATION_H
 
-#include "main.h"
-#include "hmi_logger.h"
-#include "global_functions.h"
+#include "hmivariables.h"
+
+// ---------------------------------------------------------------------------
+// custom common headers
 
 #include "modulor.h"
 #include "headerleds.h"
 
-#include "crosstable.h" // PLC_...
+// ---------------------------------------------------------------------------
+// custom common defines
 
 #define XX_PIXMAP ":/icons/icons/Settings.png"
 #define TM_PIXMAP ":/icons/icons/Chronometer.png"
@@ -61,6 +63,12 @@
 #define HEATING_COMFORT  3
 #define HEATING_BOOST    4
 #define HEATING_COUNT    5
+
+// ---------------------------------------------------------------------------
+// custom global variables
+
+// ---------------------------------------------------------------------------
+// custom methods prototypes
 
 const QString heating_name(int heating_status);
 
@@ -273,8 +281,10 @@ extern float mectFontCorrector;
 #define ControlType_15 15
 #define ControlType_16 16
 
-void setup(void);
-void loop(void);
+void beforeHmiApplicationCreation();
+void afterHmiApplicationStop();
+void setup();
+void loop();
 
 int ms2hhmmss(int ms);
 int hhmmss2ms(int hhmmss);
@@ -309,4 +319,3 @@ int hhmmss2ms(int hhmmss);
 void resetPLC_timeOffset();
 
 #endif // AUTOMATION_H
-
