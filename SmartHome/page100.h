@@ -23,24 +23,37 @@
 #ifndef PAGE100_H
 #define PAGE100_H
 
-#include "pagebrowser.h"
-
+#include <MectSuite/hmiapplication.h>
+#include <MectSuite/hmipage.h>
 #include "automation.h"
 
 namespace Ui {
-class page100;
+class Page100;
 }
 
-class page100 : public page
+#define PAGE100 0x100
+
+class Page100 : public HmiPage
 {
     Q_OBJECT
-    
+
 public:
-    explicit page100(QWidget *parent = 0);
-    ~page100();
-    virtual void reload(void);
-    virtual void updateData();
-    
+    explicit Page100(const QString &name, int number, QWidget *parent = nullptr);
+    ~Page100();
+
+    // --------- QWidget ---------
+protected:
+    void changeEvent(QEvent *event) override;
+
+    // --------- HmiPage ---------
+protected:
+    void pageEnter() override;
+    void pageLoop() override;
+    void pageLeave() override;
+
+    // --------- Page100 ---------
+public slots:
+
 private slots:
     void changeEvent(QEvent * event);
     void on_pushButton_status_1_clicked() { currentThermostat = 1; goto_page("page101c"); }
@@ -63,7 +76,7 @@ private slots:
     void on_pushButton_SP_6_clicked() { currentThermostat = 6; goto_page("page101b"); }
 
 private:
-    Ui::page100 *ui;
+    Ui::Page100 *ui;
     void changeWidgets();
     void updateWidgets();
     void changeTemperature(QLabel *label_n, QPushButton *pushButton_setpoint,

@@ -28,9 +28,6 @@
 #include <cstdint>
 #include <sys/types.h>
 
-void hmiVariablesInit();
-void hmiVariablesUpdate();
-
 #define ID_PLC_Retentive 17
 #define ID_PLC_NonRetentive 193
 #define ID_PLC_Counter 194

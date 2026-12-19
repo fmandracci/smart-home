@@ -22,9 +22,7 @@
 
 #include <MectSuite/hmiapplication.h>
 #include <MectSuite/hmipage.h>
-#include "automation.h"
-#include "hmipagecreator.h"
-#include "hmivariables.h"
+#include "hmiautomation.h"
 
 // ---------------------------------------------------------------------------
 // custom headers, defines, variables
@@ -51,10 +49,9 @@ int currentWattmeter = -1;
 // ---------------------------------------------------------------------------
 // custom early setup code
 
-void beforeHmiApplicationCreation()
+void hmiAutomationInit()
 {
-    // custom early setup code
-
+    // ...
     // use effective values (if necessary)
 
     modulor = new Modulor(mectScreenWidth, mectScreenHeight, mectFontCorrector);
@@ -106,13 +103,8 @@ void beforeHmiApplicationCreation()
 // ---------------------------------------------------------------------------
 // custom setup code
 
-static HmiApplication *theHmi;
-
-void setup()
+void hmiAutomationSetup(HmiApplication *theHmi)
 {
-    // get the HmiApplication instance
-    theHmi = HmiApplication::instance();
-
     // theHmi->logStart();
 
     // --------- engine ---------------------------------------------
@@ -225,17 +217,19 @@ void setup()
 }
 
 // ---------------------------------------------------------------------------
+// custom loop code
 
-void loop()
+void hmiAutomationLoop(HmiApplication *theHmi)
 {
-    // custom loop code
+    // ...
 }
 
 // ---------------------------------------------------------------------------
 // custom late exit code
 
-void afterHmiApplicationStop()
+void hmiAutomationExit()
 {
+    // ...
 }
 
 // ---------------------------------------------------------------------------
@@ -257,25 +251,6 @@ void resetPLC_timeOffset()
     } else {
         doWrite_PLC_timeOffset(- PLC_time);
     }
-}
-
-// ---------------------------------------------------------------------------
-// HmiApplication callbacks - DO NOT EDIT
-
-void hmiAutomationInit(HmiAutomation &theHmiAutomation)
-{
-    // automation.cpp
-    theHmiAutomation.beforeHmiApplicationCreation = beforeHmiApplicationCreation;
-    theHmiAutomation.afterHmiApplicationStop = afterHmiApplicationStop;
-    theHmiAutomation.setup = setup;
-    theHmiAutomation.loop = loop;
-
-    // hmipagecreator.cpp
-    theHmiAutomation.hmiPageCreator = hmiPageCreator;
-
-    // hmivariables.cpp
-    theHmiAutomation.hmiVariablesInit = hmiVariablesInit;
-    theHmiAutomation.hmiVariablesUpdate = hmiVariablesUpdate;
 }
 
 // ---------------------------------------------------------------------------

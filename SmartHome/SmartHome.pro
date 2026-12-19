@@ -1,4 +1,4 @@
-# Copyright (C) 2021 Francesco Mandracci
+# Copyright (C) 2021-2026 Francesco Mandracci
 # Contact: https://github.com/fmandracci/smart-home
 #
 # This file is part of the Smart Home Framework.
@@ -36,7 +36,7 @@ include(./template.pri)
 include(./languages.pri)
 
 SOURCES += \
-    automation.cpp \
+    hmiautomation.cpp \
     hmipagecreator.cpp \
     hmivariables.cpp \
     headerleds.cpp \
@@ -74,7 +74,7 @@ SOURCES += \
     page500.cpp
 
 HEADERS += \
-    automation.h \
+    hmiautomation.h \
     hmipagecreator.h \
     hmivariables.h \
     headerleds.h \
@@ -145,29 +145,15 @@ FORMS += \
     page4e0.ui \
     page500.ui
 
-
 RESOURCES += \
     systemicons.qrc \
     resources.qrc
 
 OTHER_FILES += \
-    config/Crosstable.csv \
-    config/hmi.ini \
-    config/hmi.qss \
-    config/system.ini \
-    config/TP4043.qss \
-    config/TP4070.qss \
-    config/TPLC400.qss \
-    config/TPX4100.qss \
-    config/TPX4120.qss \
-    config/TPX4150.qss \
-    config/TPX4190.qss
-
-OTHER_FILES += \
-    home_C.ini \
-    home_L.ini \
-    home_P.ini \
-    home_X.ini \
+    config/home_C.ini \
+    config/home_L.ini \
+    config/home_P.ini \
+    config/home_X.ini \
     local_deploy.sh
 
 TARGET = hmi
@@ -175,10 +161,6 @@ target.path = /local/root
 
 other.files = $$replace(OTHER_FILES, local_deploy.sh, )
 other.path = /local/root
-
 INSTALLS += other
 
 DEFINES += MECT_SUITE_6_2
-
-DISTFILES += \
-    hmi.ini

@@ -21,41 +21,66 @@
 ****************************************************************************/
 
 #include "page100.h"
-#include "app_logprint.h"
-#include "crosstable.h"
-#include "main.h"
-#include "mectplugin.h"
 #include "ui_page100.h"
 
-#include "automation.h"
+#include "hmiautomation.h"
+#include <QDebug>
 
-page100::page100(QWidget *parent) :
-    page("page100", parent),
-    ui(new Ui::page100)
+Page100::Page100(const QString &name, int number, QWidget *parent):
+    HmiPage(name, number, parent),
+    ui(new Ui::Page100)
 {
     ui->setupUi(this);
 
-    TRANSLATE_FONT_SIZE(this);
+    // ...
     connect(ui->headerPanel, SIGNAL(newPage(QString,bool)), this, SLOT(goto_page(QString,bool)));
 }
 
-void page100::reload()
+Page100::~Page100()
 {
+    delete ui;
+}
+
+// --------- QWidget ---------
+
+void Page100::changeEvent(QEvent *event)
+{
+    if (event->type() == QEvent::LanguageChange) {
+        qDebug("event->type() = %d", event->type());
+        ui->retranslateUi(this);
+    }
+    QWidget::changeEvent(event);
+}
+
+// --------- HmiPage ---------
+
+void Page100::pageEnter()
+{
+    // DO_ACTIVATE(myHvariable1);
+    // DO_ACTIVATE(myHvariable2);
+
+    // ...
     changeWidgets();
     updateWidgets();
 }
 
-void page100::updateData()
+void Page100::pageLoop()
 {
-    if (not this->isVisible()) {
-        return;
-    }
-    page::updateData();
+    // DO_WRITE(myIntVariable, 42);
+    // DO_WRITE(myBoolVariable, true);
 
+    // ...
     updateWidgets();
 }
 
-void page100::changeWidgets()
+
+// --------- Page100 ---------
+
+void Page100::pageLeave()
+{
+    // ...
+}
+void Page100::changeWidgets()
 {
     ui->headerPanel->changeWidgets("trend_Tall.csv", TH_PIXMAP, NULL, "page100: Tn");
 
@@ -67,7 +92,7 @@ void page100::changeWidgets()
     changeTemperature(ui->label_6, ui->pushButton_SP_6, ui->pushButton_status_6, ui->pushButton_6, ui->label_ext_6, 6, COLOR_06);
 }
 
-void page100::updateWidgets()
+void Page100::updateWidgets()
 {
     ui->headerPanel->updateWidgets();
 
@@ -79,7 +104,7 @@ void page100::updateWidgets()
     updateTemperature(ui->label_6, LABEL_06_ON, LABEL_06, ui->pushButton_SP_6, ui->pushButton_status_6, ui->pushButton_6, ui->label_ext_6, 6, PLC_T6_enabled_sensors, PLC_T6_temperature_setpoint, PLC_T6_temperature_setpoint_nt, PLC_T6_temperature, PLC_T6_temperature_bis, PLC_T6_temperature_ext, PLC_T6_humidity, PLC_Iam_T6, PLC_T6_isOK, PLC_T6_heating_status, PLC_T6_heating);
 }
 
-void page100::changeTemperature(QLabel *label_n, QPushButton *pushButton_setpoint,
+void Page100::changeTemperature(QLabel *label_n, QPushButton *pushButton_setpoint,
                                 QPushButton *pushButton_status, QPushButton *pushButton, QLabel *label_ext,
                                 int n, const QColor color)
 {
@@ -127,7 +152,7 @@ void page100::changeTemperature(QLabel *label_n, QPushButton *pushButton_setpoin
     }
 }
 
-void page100::updateTemperature(QLabel *label_n, const QString label_on, const QString label_off, QPushButton *pushButton_setpoint,
+void Page100::updateTemperature(QLabel *label_n, const QString label_on, const QString label_off, QPushButton *pushButton_setpoint,
                                 QPushButton *pushButton_status, QPushButton *pushButton, QLabel *label_ext,
                                 int n, int sensors,
                                 int tsp, int tsp_nt, int t, int t_bis, int t_ext, int h,
@@ -208,14 +233,10 @@ void page100::updateTemperature(QLabel *label_n, const QString label_on, const Q
     }
 }
 
-void page100::changeEvent(QEvent *event)
+void Page100::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
         ui->retranslateUi(this);
     }
 }
 
-page100::~page100()
-{
-    delete ui;
-}

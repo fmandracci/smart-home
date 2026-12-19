@@ -22,17 +22,13 @@
 /* REALCDAB   ->  float     */
 /* REALDCBA   ->  float     */
 
+#include <MectSuite/hmiapplication.h>
 #include "hmivariables.h"
 
-#include <MectSuite/hmiapplication.h>
-
-HmiVariableList varList;
-
-void hmiVariablesInit()
+HmiVariableList hmiVariablesInit()
 {
+    HmiVariableList varList;
     HmiVariable variable;
-
-    varList.clear();
 
     variable.addr = ID_PLC_Retentive        ;variable.valuePtr = reinterpret_cast<CrossTableValue *>(&PLC_Retentive)        ; varList.append(variable);
     variable.addr = ID_PLC_NonRetentive     ;variable.valuePtr = reinterpret_cast<CrossTableValue *>(&PLC_NonRetentive)     ; varList.append(variable);
@@ -87,15 +83,7 @@ void hmiVariablesInit()
     variable.addr = ID_PLC_FastIO_6         ;variable.valuePtr = reinterpret_cast<CrossTableValue *>(&PLC_FastIO_6)         ; varList.append(variable);
     variable.addr = ID_PLC_FastIO_7         ;variable.valuePtr = reinterpret_cast<CrossTableValue *>(&PLC_FastIO_7)         ; varList.append(variable);
     variable.addr = ID_PLC_FastIO_8         ;variable.valuePtr = reinterpret_cast<CrossTableValue *>(&PLC_FastIO_8)         ; varList.append(variable);
-}
-
-void hmiVariablesUpdate()
-{
-    HmiApplication *theHmi = HmiApplication::instance();
-
-    if (theHmi) {
-        theHmi->readVariables(varList);
-    }
+    return varList;
 }
 
 int16_t PLC_Retentive = 0;

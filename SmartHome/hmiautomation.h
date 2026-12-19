@@ -21,8 +21,8 @@
 ****************************************************************************/
 
 
-#ifndef AUTOMATION_H
-#define AUTOMATION_H
+#ifndef HMIAUTOMATION_H
+#define HMIAUTOMATION_H
 
 #include "hmivariables.h"
 
@@ -318,4 +318,4 @@ int hhmmss2ms(int hhmmss);
 
 void resetPLC_timeOffset();
 
-#endif // AUTOMATION_H
+#endif // HMIAUTOMATION_H
